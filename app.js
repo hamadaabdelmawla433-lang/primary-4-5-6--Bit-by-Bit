@@ -195,7 +195,7 @@
     html += '<div class="sen">' + esc(first.sectionTitle) + '</div>';
     html += '<div class="smeta">' + sec.items.length + pl(sec.items.length) + (models > 1 ? (' · ' + models + ' نموذج') : '') + ' · ' + pagesLabel(sec.pages) + '</div>';
     html += '</div></a>';
-    if (SECTION_VIDEOS[n]) {
+    if (videoOf(n)) {
       html += '<div class="scard-foot"><a class="vbtn" href="' + videoUrl(n) + '" target="_blank" rel="noopener">' + ytIcon() + ' شوف الفيديو</a></div>';
     }
     html += '</div>';
@@ -244,7 +244,9 @@
   function ytIcon() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2s-.2-1.4-.8-2c-.7-.8-1.6-.8-2-.9C16 4 12 4 12 4h-.1s-4 0-6.8.3c-.4.1-1.3.1-2 .9-.6.6-.8 2-.8 2S2 8.9 2 10.5v1.6c0 1.6.2 3.3.2 3.3s.2 1.4.8 2c.7.8 1.7.8 2.1.9 1.5.1 6.4.2 6.4.2s4 0 6.8-.3c.4-.1 1.3-.1 2-.9.6-.6.8-2 .8-2s.2-1.7.2-3.3v-1.6c0-1.6-.2-3.3-.2-3.3zM10 14.6V8.9l5.2 2.9-5.2 2.8z"/></svg>';
   }
-  function videoUrl(n) { return SECTION_VIDEOS[n] || CHANNEL_URL; }
+  function videoUrl(n) { return videoOf(n) || CHANNEL_URL; }
+  /* فيديو الامتحان: من بيانات القسم أولاً، وبعدين الخريطة القديمة */
+  function videoOf(n) { var m = secMeta(n); return (m && m.video) || SECTION_VIDEOS[n] || ''; }
 
   /* ---------------- صفحة القسم ---------------- */
   function renderSection(secNo) {
@@ -266,7 +268,7 @@
     } else {
       html += '<a class="btn btn-brand" href="#/s/' + secNo + '/m/all">ابدأ الحل (' + sec.items.length + pl(sec.items.length) + ')</a>';
     }
-    if (SECTION_VIDEOS[secNo]) {
+    if (videoOf(secNo)) {
       html += '<a class="btn btn-line" href="' + videoUrl(secNo) + '" target="_blank" rel="noopener">' + ytIcon() + ' شوف فيديو القسم</a>';
     }
     html += '<a class="btn btn-line" href="#/">رجوع</a>';
@@ -329,6 +331,9 @@
     html += '<div class="crumbs"><a href="#/">الرئيسية</a> <span>›</span> <a href="#/s/' + st.sec + '">' + esc(secLabel(st.sec)) + '</a> <span>›</span> <span>سؤال ' + (st.i + 1) + '</span></div>';
     html += '<div class="qbar"><span class="qmeta">سؤال ' + (st.i + 1) + ' من ' + n + '</span><span class="qmodel">' + esc(qModel(st.sec, it)) + '</span></div>';
     html += '<div class="progress"><i style="width:' + Math.round((st.i / n) * 100) + '%"></i></div>';
+    if (videoOf(st.sec)) {
+      html += '<div class="vtop"><a class="vbtn" href="' + videoUrl(st.sec) + '" target="_blank" rel="noopener">' + ytIcon() + ' شوف شرح الامتحان على يوتيوب</a></div>';
+    }
 
     html += '<div class="qcard">';
     html += '<span class="qtag">' + esc(secLabel(st.sec)) + ' · ' + esc(qRef(st.sec, it)) + '</span>';
@@ -589,6 +594,7 @@
       html += '<div class="bigic">' + icon('pen') + '</div>';
       html += '<h2>خلصت ' + esc(secLabel(st.sec)) + '</h2>';
       html += '<p>' + n + ' موضوع — قارنت كتابتك بالنموذج في كل واحد.</p>';
+      if (videoOf(st.sec)) html += '<div class="vtop" style="justify-content:center"><a class="vbtn" href="' + videoUrl(st.sec) + '" target="_blank" rel="noopener">' + ytIcon() + ' شوف شرح الامتحان على يوتيوب</a></div>';
       html += '<div class="result-actions">';
       html += '<button class="btn btn-brand" type="button" id="againBtn">أعد من الأول</button>';
       if (nextModel) html += '<a class="btn btn-soft" href="#/s/' + st.sec + '/m/' + nextModel + '">النموذج ' + nextModel + '</a>';
@@ -607,6 +613,7 @@
     html += '<div class="ring" style="--p:' + pct + '"><div><span class="rv">' + sc.c + '/' + sc.t + '</span><span class="rl">' + pct + '%</span></div></div>';
     html += '<h2>' + esc(msg) + '</h2>';
     html += '<p>' + esc(secLabel(st.sec)) + ' · ' + n + pl(n) + '</p>';
+    if (videoOf(st.sec)) html += '<div class="vtop" style="justify-content:center"><a class="vbtn" href="' + videoUrl(st.sec) + '" target="_blank" rel="noopener">' + ytIcon() + ' شوف شرح الامتحان على يوتيوب</a></div>';
 
     var wrong = [];
     st.items.forEach(function (it, idx) {

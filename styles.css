@@ -324,5 +324,5 @@ details.ctx .ctx-body{margin-top:8px;font-size:14px;color:var(--ink2);line-heigh
 .btn{white-space:nowrap}
 @media(max-width:420px){.btn{font-size:14px;padding:10px 14px}}
 
-.review .ra{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.review .ra b{font-weight:800}
+.review .ra{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.review .ra b{font-weight:800;unicode-bidi:isolate}

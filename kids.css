@@ -237,3 +237,7 @@ details.ctx summary{font-family:"Baloo Bhaijaan 2";font-size:13.5px}
 
 /* instruction line from the book (Primary 6 block titles) */
 .btitle{font-size:13px;line-height:1.5;color:#6b7a90;background:#f2f6fc;border:1px dashed #d6e2f2;border-radius:12px;padding:8px 12px;margin:0 0 12px;text-align:left}
+
+/* لينك شرح الامتحان فوق صفحة الحل */
+.vtop{margin:10px 0 2px;display:flex;justify-content:flex-start}
+.vtop .vbtn{font-size:12.5px}
