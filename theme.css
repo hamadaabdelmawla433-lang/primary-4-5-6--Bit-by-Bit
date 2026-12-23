@@ -1,0 +1,54 @@
+/* ألوان كل صف — الصفحات بتحدد الصف بكِلاس على body */
+body.g4{
+  --k1:#4f9dff; --t1:#eaf3ff;
+  --k2:#31cf9a; --t2:#e6faf2;
+  --k3:#ff9f43; --t3:#fff2e3;
+  --k4:#ff7eb6; --t4:#ffedf5;
+  --hero1:#4f9dff; --hero2:#8f7bff;
+  --brand:#4f9dff; --brand-d:#2f6fd8;
+}
+.hero{background:linear-gradient(140deg,var(--hero1) 0%,var(--hero2) 100%) !important}
+.btn-brand{background:linear-gradient(180deg,var(--hero1),var(--brand)) !important;box-shadow:0 5px 0 var(--brand-d),0 10px 18px rgba(63,134,245,.28) !important}
+.progress>i{background:linear-gradient(90deg,var(--k2),var(--hero1)) !important}
+.ring{background:conic-gradient(var(--hero1) calc(var(--p)*1%), #e7eefb 0) !important}
+.scard:nth-child(4n+1){--c:var(--k1);--cl:var(--t1)}
+.scard:nth-child(4n+2){--c:var(--k2);--cl:var(--t2)}
+.scard:nth-child(4n+3){--c:var(--k3);--cl:var(--t3)}
+.scard:nth-child(4n+4){--c:var(--k4);--cl:var(--t4)}
+.icinfo{background:var(--hero1)}
+
+body.g5{
+  --k1:#31cf9a; --t1:#e6faf2;
+  --k2:#4f9dff; --t2:#eaf3ff;
+  --k3:#a78bfa; --t3:#f1ecff;
+  --k4:#ff9f43; --t4:#fff2e3;
+  --hero1:#2ec98f; --hero2:#4f9dff;
+  --brand:#2ec98f; --brand-d:#1a9d6d;
+}
+.hero{background:linear-gradient(140deg,var(--hero1) 0%,var(--hero2) 100%) !important}
+.btn-brand{background:linear-gradient(180deg,var(--hero1),var(--brand)) !important;box-shadow:0 5px 0 var(--brand-d),0 10px 18px rgba(63,134,245,.28) !important}
+.progress>i{background:linear-gradient(90deg,var(--k2),var(--hero1)) !important}
+.ring{background:conic-gradient(var(--hero1) calc(var(--p)*1%), #e7eefb 0) !important}
+.scard:nth-child(4n+1){--c:var(--k1);--cl:var(--t1)}
+.scard:nth-child(4n+2){--c:var(--k2);--cl:var(--t2)}
+.scard:nth-child(4n+3){--c:var(--k3);--cl:var(--t3)}
+.scard:nth-child(4n+4){--c:var(--k4);--cl:var(--t4)}
+.icinfo{background:var(--hero1)}
+
+body.g6{
+  --k1:#ff9f43; --t1:#fff2e3;
+  --k2:#4f9dff; --t2:#eaf3ff;
+  --k3:#31cf9a; --t3:#e6faf2;
+  --k4:#ff7eb6; --t4:#ffedf5;
+  --hero1:#ff9f43; --hero2:#ff7eb6;
+  --brand:#ff9f43; --brand-d:#e07a13;
+}
+.hero{background:linear-gradient(140deg,var(--hero1) 0%,var(--hero2) 100%) !important}
+.btn-brand{background:linear-gradient(180deg,var(--hero1),var(--brand)) !important;box-shadow:0 5px 0 var(--brand-d),0 10px 18px rgba(63,134,245,.28) !important}
+.progress>i{background:linear-gradient(90deg,var(--k2),var(--hero1)) !important}
+.ring{background:conic-gradient(var(--hero1) calc(var(--p)*1%), #e7eefb 0) !important}
+.scard:nth-child(4n+1){--c:var(--k1);--cl:var(--t1)}
+.scard:nth-child(4n+2){--c:var(--k2);--cl:var(--t2)}
+.scard:nth-child(4n+3){--c:var(--k3);--cl:var(--t3)}
+.scard:nth-child(4n+4){--c:var(--k4);--cl:var(--t4)}
+.icinfo{background:var(--hero1)}
